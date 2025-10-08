@@ -1,0 +1,263 @@
+{
+  "name": "Popup Layout",
+  "code": "popup",
+  "detail": {
+    "title": {},
+    "blocks": [
+      {
+        "key": "a50ccafb6dd9903985a2",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "label",
+                "type": "standard_component",
+                "unique_key": "standard_component_label_5d8f563b7c008d69e7c2",
+                "label": "Delete Popup",
+                "entity": "mock_popup_2_1",
+                "internal_actions": [],
+                "format": "<div><br></div>",
+                "show_empty": false,
+                "_translates": {
+                  "en-US": {
+                    "label": "Delete Popup",
+                    "placeholder": "",
+                    "description": "",
+                    "format": "<div><br></div>"
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "key": "f5b0c1dcf05ebc994310",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "select",
+                "type": "standard_component",
+                "unique_key": "standard_component_select_bd1c6117570a60cb44de",
+                "key": "delete_popup.icon_type",
+                "label": "Icon type",
+                "default_value": "System Icon",
+                "link_type": "key",
+                "entity": "custom",
+                "options": [
+                  "System Icon",
+                  "Custom Icon"
+                ],
+                "internal_actions": [],
+                "mode": "single",
+                "trigger": [
+                  {
+                    "field": "standard_component_input_icon_4f4e83fca5a869b6ca95",
+                    "method": "show",
+                    "value": "['System Icon','[\"System Icon\"]'].includes('${ delete_popup.icon_type }')"
+                  },
+                  {
+                    "field": "standard_component_file_36c5f86f439c31986310",
+                    "method": "show",
+                    "value": "['Custom Icon','[\"Custom Icon\"]'].includes('${ delete_popup.icon_type }')"
+                  }
+                ],
+                "_translates": {
+                  "en-US": {
+                    "label": "Icon type",
+                    "placeholder": "",
+                    "description": ""
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "key": "3d158de5a3d17e36c31a",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "input_icon",
+                "type": "standard_component",
+                "unique_key": "standard_component_input_icon_4f4e83fca5a869b6ca95",
+                "key": "delete_popup.icon_system",
+                "label": "System Icon",
+                "link_type": "key",
+                "internal_actions": [],
+                "_translates": {
+                  "en-US": {
+                    "label": "System Icon",
+                    "placeholder": "",
+                    "description": ""
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "key": "0f822fef4206d06c39be",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "file",
+                "type": "standard_component",
+                "unique_key": "standard_component_file_36c5f86f439c31986310",
+                "key": "delete_popup.icon_custom",
+                "label": "Custom Icon",
+                "link_type": "key",
+                "internal_actions": [],
+                "trigger": [],
+                "allow_high_light": true,
+                "allow_extensions": [
+                  "svg",
+                  "png",
+                  "jpg"
+                ],
+                "path_file": "system/popup/custom_icon",
+                "_translates": {
+                  "en-US": {
+                    "label": "Custom Icon",
+                    "placeholder": "",
+                    "description": ""
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                },
+                "is_public": false
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "key": "4383a7551e4ba0d6b91d",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "input",
+                "type": "standard_component",
+                "unique_key": "standard_component_input_a44809f12d23250b54e1",
+                "key": "delete_popup.title",
+                "label": "Title",
+                "default_value": "Confirm delete",
+                "link_type": "key",
+                "entity": "not_use",
+                "input_type": "single_line",
+                "internal_actions": [],
+                "trigger": [],
+                "use_function": false,
+                "_translates": {
+                  "en-US": {
+                    "label": "Title",
+                    "placeholder": "",
+                    "description": ""
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                },
+                "mask_checked": false
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "key": "d9407c4601940b1d165f",
+        "type": "column",
+        "layout": {
+          "num_of_col": 1,
+          "fields": [
+            [
+              {
+                "field": "input",
+                "type": "standard_component",
+                "unique_key": "standard_component_input_009c61f50cb9a9e64eb6",
+                "key": "delete_popup.description",
+                "label": "Description",
+                "default_value": "Are you sure you want to delete?",
+                "link_type": "key",
+                "entity": "not_use",
+                "input_type": "multi_line",
+                "internal_actions": [],
+                "trigger": [],
+                "use_function": false,
+                "_translates": {
+                  "en-US": {
+                    "label": "Description",
+                    "placeholder": "",
+                    "description": ""
+                  },
+                  "th-TH": {
+                    "label": "",
+                    "placeholder": "",
+                    "description": ""
+                  }
+                },
+                "mask_checked": false
+              }
+            ]
+          ]
+        }
+      }
+    ],
+    "is_popup": false
+  },
+  "type": [
+    "form"
+  ],
+  "allow_actions": [
+    {
+      "action": "create",
+      "role_restrictions": []
+    },
+    {
+      "action": "update",
+      "role_restrictions": []
+    }
+  ],
+  "deploy_package_settings": [
+    "general"
+  ],
+  "restriction": [],
+  "hide_activity_log": true,
+  "hide_refresh": true
+}

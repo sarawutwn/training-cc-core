@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "paths": {
+      "@shopstack/cc-core-lib/core": [
+        "test/__mocks__/cc-core-lib"
+      ]
+    }
+  },
+  "include": [
+    "**/*.spec.ts",
+    "**/__tests__/**/*",
+    "test/__mocks__/*.d.ts"
+  ]
+}

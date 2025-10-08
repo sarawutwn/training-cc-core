@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Settings",
+    "description": "",
+    "icon": "/demo/setting.svg",
+    "module": "demo",
+    "permission_key": "setting",
+    "layout": "setting",
+    "form_filters": [],
+    "restrict_roles": []
+  }
+]

@@ -1,0 +1,1060 @@
+{
+  "name": "training_sale_order",
+  "display_name": "Training_sale_order",
+  "fields": [
+    {
+      "system": false,
+      "type": "options",
+      "name": "status",
+      "fields_options_type": "options",
+      "values": [
+        "DRAFT",
+        "WAITING_APPROVAL",
+        "APPROVED",
+        "REJECTED",
+        "CONFIRMED",
+        "COMPLETED",
+        "CANCELLED"
+      ],
+      "default": "DRAFT",
+      "unique": false,
+      "required": false,
+      "multiple": false,
+      "min_checked": false,
+      "max_checked": false,
+      "allow_translate": false,
+      "allow_search": true
+    }
+  ],
+  "layouts": [
+    {
+      "name": "Sale Order",
+      "code": "default",
+      "type": [
+        "standard"
+      ],
+      "detail": {
+        "title": {
+          "format": "${ order_no }"
+        },
+        "blocks": [
+          {
+            "key": "f690e6ab388ca1980c64",
+            "type": "column",
+            "layout": {
+              "num_of_col": 7,
+              "fields": [
+                [
+                  {
+                    "field": "order_no",
+                    "label": "Order No",
+                    "read_only": true,
+                    "permission_layout_read_only": [],
+                    "permission_layout_read_only_allow_actions": "",
+                    "restrict": true,
+                    "permission_layout_restrict": [],
+                    "permission_layout_restrict_allow_actions": "create",
+                    "required": true,
+                    "description": "",
+                    "placeholder": "",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Order No",
+                        "placeholder": "",
+                        "description": ""
+                      }
+                    },
+                    "hide_label": false
+                  }
+                ],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "field": "createdAt",
+                    "label": "Created At",
+                    "read_only": true,
+                    "permission_layout_read_only": [],
+                    "permission_layout_read_only_allow_actions": "",
+                    "restrict": true,
+                    "permission_layout_restrict": [],
+                    "permission_layout_restrict_allow_actions": "create",
+                    "required": false,
+                    "description": "",
+                    "placeholder": "",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Created At",
+                        "placeholder": "",
+                        "description": ""
+                      }
+                    },
+                    "date_format": "",
+                    "hide_label": false
+                  }
+                ],
+                [
+                  {
+                    "field": "updatedAt",
+                    "label": "Updated At",
+                    "read_only": true,
+                    "permission_layout_read_only": [],
+                    "permission_layout_read_only_allow_actions": "",
+                    "restrict": true,
+                    "permission_layout_restrict": [],
+                    "permission_layout_restrict_allow_actions": "create",
+                    "required": false,
+                    "description": "",
+                    "placeholder": "",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Updated At",
+                        "placeholder": "",
+                        "description": ""
+                      }
+                    },
+                    "date_format": "",
+                    "hide_label": false
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "key": "f11694f39d4cdd9c3b3d",
+            "type": "column",
+            "layout": {
+              "num_of_col": 6,
+              "fields": [
+                [
+                  {
+                    "field": "order_date",
+                    "label": "Order Date",
+                    "read_only": false,
+                    "restrict": false,
+                    "required": true,
+                    "description": "",
+                    "placeholder": "Order Date",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Order Date",
+                        "placeholder": "Order Date",
+                        "description": ""
+                      }
+                    },
+                    "date_format": "",
+                    "hide_label": false
+                  }
+                ],
+                [
+                  {
+                    "field": "customer_name",
+                    "label": "Customer Name",
+                    "read_only": false,
+                    "restrict": false,
+                    "required": true,
+                    "description": "",
+                    "placeholder": "Customer Name",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Customer Name",
+                        "placeholder": "Customer Name",
+                        "description": ""
+                      }
+                    },
+                    "hide_label": false
+                  }
+                ],
+                [],
+                []
+              ]
+            }
+          },
+          {
+            "key": "115d60e9b710325dfaef",
+            "type": "column",
+            "layout": {
+              "num_of_col": 6,
+              "fields": [
+                [
+                  {
+                    "field": "radio",
+                    "type": "standard_component",
+                    "unique_key": "standard_component_radio_8ebfac4aef890bd2187d",
+                    "name": "discount_type",
+                    "label": "Discount Type",
+                    "link_type": "field",
+                    "options": [
+                      "PERCENTAGE",
+                      "AMOUNT"
+                    ],
+                    "internal_actions": [],
+                    "option_type": "default",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Discount Type",
+                        "placeholder": "",
+                        "description": ""
+                      }
+                    }
+                  }
+                ],
+                [
+                  {
+                    "field": "discount_amount",
+                    "label": "Discount Amount",
+                    "read_only": false,
+                    "restrict": false,
+                    "required": false
+                  }
+                ],
+                [],
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "list": {
+        "allow_search": false,
+        "allow_sort": false,
+        "allow_filter": false,
+        "allow_bulk": false,
+        "entries_per_page": 10,
+        "default_sort": "-createdAt",
+        "columns": [
+          {
+            "field": "status",
+            "label": "Status",
+            "allow_sort": true,
+            "allow_filter": true,
+            "show_field": true,
+            "align": "left",
+            "allow_search": false,
+            "_translates": {
+              "en-US": {
+                "label": "Status",
+                "options_values": [
+                  "DRAFT",
+                  "WAITING_APPROVAL",
+                  "APPROVED",
+                  "REJECTED",
+                  "CONFIRMED",
+                  "COMPLETED",
+                  "CANCELLED"
+                ]
+              }
+            }
+          },
+          {
+            "field": "order_date",
+            "label": "Order Date",
+            "allow_sort": true,
+            "allow_search": false,
+            "allow_filter": true,
+            "align": "left"
+          },
+          {
+            "field": "order_no",
+            "label": "Order No",
+            "allow_sort": true,
+            "allow_search": true,
+            "allow_filter": true,
+            "align": "left"
+          },
+          {
+            "field": "sub_total",
+            "label": "Sub Total",
+            "allow_sort": true,
+            "allow_search": false,
+            "allow_filter": true,
+            "align": "left"
+          },
+          {
+            "field": "customer_name",
+            "label": "Customer Name",
+            "allow_sort": true,
+            "allow_search": true,
+            "allow_filter": true,
+            "align": "left"
+          },
+          {
+            "field": "createdAt",
+            "label": "Created At",
+            "allow_sort": true,
+            "allow_search": false,
+            "allow_filter": true,
+            "align": "left"
+          }
+        ],
+        "row_conditions": []
+      },
+      "allow_import_export_raw_json": false,
+      "allow_clone": false,
+      "hide_activity_log": false,
+      "hide_save": false,
+      "show_refresh": true,
+      "filters": {
+        "filters": [],
+        "value": ""
+      },
+      "allow_actions": [
+        {
+          "action": "create",
+          "role_restrictions": []
+        },
+        {
+          "action": "update",
+          "role_restrictions": []
+        },
+        {
+          "action": "delete",
+          "role_restrictions": []
+        }
+      ],
+      "id": "7f0c4d2b96fa7a2ea4ba",
+      "restriction": []
+    },
+    {
+      "detail": {
+        "title": {
+          "format": "APPROVE"
+        },
+        "blocks": [
+          {
+            "key": "05028b625f8ede21cb50",
+            "type": "column",
+            "layout": {
+              "num_of_col": 2,
+              "fields": [
+                [
+                  {
+                    "field": "approved_by",
+                    "label": "Approve by",
+                    "read_only": false,
+                    "restrict": false,
+                    "required": true,
+                    "description": "",
+                    "placeholder": "",
+                    "trigger": [],
+                    "_translates": {
+                      "en-US": {
+                        "label": "Approve by",
+                        "placeholder": "",
+                        "description": ""
+                      }
+                    },
+                    "hide_label": false,
+                    "item": {
+                      "name": "approved_by",
+                      "system": true,
+                      "type": "string",
+                      "description_line": "single_line"
+                    },
+                    "data_type": "string"
+                  }
+                ],
+                []
+              ]
+            }
+          }
+        ],
+        "is_popup": false
+      },
+      "list": {
+        "allow_search": false,
+        "allow_sort": false,
+        "allow_filter": false,
+        "allow_bulk": false,
+        "entries_per_page": 10,
+        "default_sort": "_search_text",
+        "columns": [],
+        "row_conditions": []
+      },
+      "name": "Approve Form",
+      "code": "waiting_approval",
+      "type": [
+        "form"
+      ],
+      "allow_workflow_actions": false,
+      "allow_actions": [
+        {
+          "action": "create",
+          "role_restrictions": []
+        },
+        {
+          "action": "update",
+          "role_restrictions": []
+        }
+      ],
+      "show_refresh": false,
+      "id": "73d230c1d78964122a86",
+      "restriction": []
+    },
+    {
+      "detail": {
+        "title": {
+          "format": "Reject"
+        },
+        "blocks": [
+          {
+            "key": "7c65e7488945221de277",
+            "type": "column",
+            "layout": {
+              "num_of_col": 2,
+              "fields": [
+                [
+                  {
+                    "field": "rejected_by",
+                    "label": "Rejected By",
+                    "read_only": false,
+                    "restrict": false,
+                    "required": false
+                  }
+                ],
+                []
+              ]
+            }
+          }
+        ],
+        "is_popup": false
+      },
+      "list": {
+        "allow_search": false,
+        "allow_sort": false,
+        "allow_filter": false,
+        "allow_bulk": false,
+        "entries_per_page": 10,
+        "default_sort": "_search_text",
+        "columns": [],
+        "row_conditions": []
+      },
+      "name": "Reject Form",
+      "code": "reject_form",
+      "type": [
+        "form"
+      ],
+      "allow_workflow_actions": false,
+      "allow_actions": [
+        {
+          "action": "create",
+          "role_restrictions": []
+        },
+        {
+          "action": "update",
+          "role_restrictions": []
+        }
+      ],
+      "show_refresh": true,
+      "id": "c2267afa9ed3ebe79959",
+      "restriction": []
+    }
+  ],
+  "hooks": [],
+  "actions": [
+    {
+      "name": "create",
+      "method": "post"
+    },
+    {
+      "name": "update",
+      "method": "put"
+    },
+    {
+      "name": "delete",
+      "method": "delete"
+    },
+    {
+      "name": "generate_data",
+      "method": "patch"
+    }
+  ],
+  "workflows": {
+    "field": "status",
+    "layout": {
+      "nodes": [
+        {
+          "id": "start_node",
+          "type": "start",
+          "position": {
+            "x": 450,
+            "y": 0
+          }
+        },
+        {
+          "id": "DRAFT",
+          "type": "process",
+          "position": {
+            "x": 450,
+            "y": 190
+          },
+          "data": {
+            "field": "status",
+            "status": "DRAFT",
+            "color": "#ffc700",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "WAITING_APPROVAL",
+          "type": "process",
+          "position": {
+            "x": 450,
+            "y": 380
+          },
+          "data": {
+            "field": "status",
+            "status": "WAITING_APPROVAL",
+            "color": "#ffc700",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "APPROVED",
+          "type": "process",
+          "position": {
+            "x": 225,
+            "y": 570
+          },
+          "data": {
+            "field": "status",
+            "status": "APPROVED",
+            "color": "#009cff",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "REJECTED",
+          "type": "process",
+          "position": {
+            "x": 675,
+            "y": 570
+          },
+          "data": {
+            "field": "status",
+            "status": "REJECTED",
+            "color": "#ff0000",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "CONFIRMED",
+          "type": "process",
+          "position": {
+            "x": 225,
+            "y": 760
+          },
+          "data": {
+            "field": "status",
+            "status": "CONFIRMED",
+            "color": "#ffc700",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "COMPLETED",
+          "type": "process",
+          "position": {
+            "x": 0,
+            "y": 950
+          },
+          "data": {
+            "field": "status",
+            "status": "COMPLETED",
+            "color": "#14ff00",
+            "allow_update": false
+          }
+        },
+        {
+          "id": "CANCELLED",
+          "type": "process",
+          "position": {
+            "x": 450,
+            "y": 950
+          },
+          "data": {
+            "field": "status",
+            "status": "CANCELLED",
+            "color": "#ff0000",
+            "allow_update": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "WAITING_APPROVAL-APPROVED",
+          "source": "WAITING_APPROVAL",
+          "target": "APPROVED",
+          "hidden": false,
+          "data": {
+            "name": "Approve",
+            "is_auto": false,
+            "hide_action": false,
+            "to": "APPROVED",
+            "date_tracking_field": "approved_at",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "from": "WAITING_APPROVAL",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "WAITING_APPROVAL-REJECTED",
+          "source": "WAITING_APPROVAL",
+          "target": "REJECTED",
+          "hidden": false,
+          "data": {
+            "name": "Reject",
+            "is_auto": false,
+            "hide_action": false,
+            "to": "REJECTED",
+            "date_tracking_field": "rejected_at",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "from": "WAITING_APPROVAL",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "CONFIRMED-COMPLETED",
+          "source": "CONFIRMED",
+          "target": "COMPLETED",
+          "hidden": false,
+          "data": {
+            "name": "Complete",
+            "is_auto": false,
+            "hide_action": true,
+            "to": "COMPLETED",
+            "date_tracking_field": "",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "direct": false,
+            "user": [],
+            "from": "CONFIRMED",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "CONFIRMED-CANCELLED",
+          "source": "CONFIRMED",
+          "target": "CANCELLED",
+          "hidden": false,
+          "data": {
+            "name": "Cancel",
+            "is_auto": false,
+            "hide_action": true,
+            "to": "CANCELLED",
+            "date_tracking_field": "",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "direct": false,
+            "user": [],
+            "from": "CONFIRMED",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "APPROVED-CONFIRMED",
+          "source": "APPROVED",
+          "target": "CONFIRMED",
+          "hidden": false,
+          "data": {
+            "name": "Submit",
+            "is_auto": false,
+            "hide_action": true,
+            "to": "CONFIRMED",
+            "date_tracking_field": "",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "direct": false,
+            "user": [],
+            "from": "APPROVED",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "DRAFT-WAITING_APPROVAL",
+          "source": "DRAFT",
+          "target": "WAITING_APPROVAL",
+          "hidden": false,
+          "data": {
+            "name": "Submit",
+            "is_auto": false,
+            "hide_action": true,
+            "to": "WAITING_APPROVAL",
+            "date_tracking_field": "",
+            "icon_type": "system",
+            "icon": "",
+            "reason_form": "standard",
+            "conditions": [],
+            "executions": [],
+            "direct": false,
+            "user": [],
+            "from": "DRAFT",
+            "internal_actions": []
+          },
+          "type": "smoothstep",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          }
+        },
+        {
+          "id": "start_node-DRAFT",
+          "type": "smoothstep",
+          "source": "start_node",
+          "target": "DRAFT",
+          "sourceHandle": "bottom",
+          "animated": false,
+          "markerEnd": {
+            "type": "arrowclosed",
+            "color": "#999"
+          },
+          "style": {
+            "stroke": "#999"
+          },
+          "data": {
+            "name": "start_node-DRAFT",
+            "from": "start_node",
+            "to": "DRAFT",
+            "date_tracking_field": "",
+            "executions": [],
+            "icon": "",
+            "is_auto": false,
+            "hide_acition": true,
+            "reason_form": "standard",
+            "required_reason": false,
+            "not_remove": true
+          }
+        }
+      ]
+    },
+    "flows": [
+      {
+        "name": "Approve",
+        "is_auto": false,
+        "hide_action": false,
+        "to": "APPROVED",
+        "date_tracking_field": "approved_at",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "from": "WAITING_APPROVAL",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "Reject",
+        "is_auto": false,
+        "hide_action": false,
+        "to": "REJECTED",
+        "date_tracking_field": "rejected_at",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "from": "WAITING_APPROVAL",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "Complete",
+        "is_auto": false,
+        "hide_action": true,
+        "to": "COMPLETED",
+        "date_tracking_field": "",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "direct": false,
+        "user": [],
+        "from": "CONFIRMED",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "Cancel",
+        "is_auto": false,
+        "hide_action": true,
+        "to": "CANCELLED",
+        "date_tracking_field": "",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "direct": false,
+        "user": [],
+        "from": "CONFIRMED",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "Submit",
+        "is_auto": false,
+        "hide_action": true,
+        "to": "CONFIRMED",
+        "date_tracking_field": "",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "direct": false,
+        "user": [],
+        "from": "APPROVED",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "Submit",
+        "is_auto": false,
+        "hide_action": true,
+        "to": "WAITING_APPROVAL",
+        "date_tracking_field": "",
+        "icon_type": "system",
+        "icon": "",
+        "reason_form": "standard",
+        "conditions": [],
+        "executions": [],
+        "direct": false,
+        "user": [],
+        "from": "DRAFT",
+        "internal_actions": [],
+        "email_receiver": [],
+        "sms_receiver": []
+      },
+      {
+        "name": "start_node-DRAFT",
+        "from": "start_node",
+        "to": "DRAFT",
+        "date_tracking_field": "",
+        "executions": [],
+        "icon": "",
+        "is_auto": false,
+        "hide_acition": true,
+        "reason_form": "standard",
+        "required_reason": false,
+        "not_remove": true,
+        "email_receiver": [],
+        "sms_receiver": []
+      }
+    ],
+    "blocks": [
+      {
+        "field": "status",
+        "status": "DRAFT",
+        "color": "#ffc700",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "WAITING_APPROVAL",
+        "color": "#ffc700",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "APPROVED",
+        "color": "#009cff",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "REJECTED",
+        "color": "#ff0000",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "CONFIRMED",
+        "color": "#ffc700",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "COMPLETED",
+        "color": "#14ff00",
+        "allow_update": false
+      },
+      {
+        "field": "status",
+        "status": "CANCELLED",
+        "color": "#ff0000",
+        "allow_update": false
+      }
+    ],
+    "first_status": "DRAFT"
+  },
+  "external_source": {
+    "type": "none"
+  },
+  "data_permissions": {},
+  "permissions": [],
+  "permissions_ignore_roles": [],
+  "entity_permissions": {},
+  "custom_actions": [
+    {
+      "system": false,
+      "name": "Approve",
+      "code": "approve",
+      "allow_layouts": [
+        "default"
+      ],
+      "type": "form",
+      "internal_actions": [
+        {
+          "type": "internal",
+          "path": "training_sale_order/approve/:order_id",
+          "method": "patch",
+          "params": {
+            "order_id": "${ id }"
+          },
+          "body": {
+            "approve_by": "${ approved_by }"
+          }
+        }
+      ],
+      "show_on": "detail",
+      "entity": "training_sale_order",
+      "entity_layout": "waiting_approval",
+      "enabled": true,
+      "icon": "",
+      "icon_type": "system",
+      "redirect": "none",
+      "show_in_list": true,
+      "show_bulk_only": false,
+      "allow_bulk": false,
+      "direct": false,
+      "conditions": [
+        [
+          "status",
+          "is",
+          "WAITING_APPROVAL"
+        ]
+      ],
+      "execute_mode": "custom",
+      "id": "92b0e91129aa2b029942"
+    },
+    {
+      "system": false,
+      "name": "Reject",
+      "code": "reject",
+      "allow_layouts": [
+        "default"
+      ],
+      "type": "form",
+      "internal_actions": [
+        {
+          "type": "internal",
+          "path": "training_sale_order/reject/:order_id",
+          "method": "patch",
+          "params": {
+            "order_id": "${ id }"
+          }
+        }
+      ],
+      "show_on": "detail",
+      "entity": "training_sale_order",
+      "entity_layout": "reject_form",
+      "enabled": true,
+      "icon": "",
+      "icon_type": "system",
+      "redirect": "none",
+      "show_in_list": true,
+      "show_bulk_only": false,
+      "allow_bulk": false,
+      "direct": false,
+      "conditions": [
+        [
+          "status",
+          "is",
+          "WAITING_APPROVAL"
+        ]
+      ],
+      "execute_mode": "custom",
+      "id": "3350945d16e28409b1e2"
+    }
+  ]
+}
